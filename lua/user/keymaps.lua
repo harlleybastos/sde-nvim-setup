@@ -61,6 +61,8 @@ pcall(vim.keymap.del, "x", "gra")
 -- ── Buffers ──────────────────────────────────────────────
 keymap("n", "<Tab>",   ":bnext<CR>",     { desc = "Next buffer" })
 keymap("n", "<S-Tab>", ":bprevious<CR>", { desc = "Previous buffer" })
+-- Many terminals send the same keycode for Ctrl-i and Tab.
+keymap("n", "<leader>i", "<C-i>", { desc = "Jump forward in history" })
 -- Close buffer moved to <leader>bd (Buffers group) so <leader>x is free for
 -- the Trouble/Problems panel (<leader>xx etc.).
 keymap("n", "<leader>bd", ":bdelete<CR>", { desc = "Close buffer" })

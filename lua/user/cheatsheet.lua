@@ -47,7 +47,7 @@ M.entries = {
   { "%",              "Jump to matching bracket {} () []",                 "2. Move",   "Put cursor on a bracket and press %. Like VS Code's 'Go to Bracket'." },
   { "{ / }",          "Jump to previous / next blank line (paragraph)",    "2. Move",   "Quick way to skip between code blocks separated by empty lines." },
   { "<C-o>",          "Jump BACK to where you were (jumplist)",            "2. Move",   "Like Alt+Left in VS Code. After 'gd' (go to definition), press <C-o> to return." },
-  { "<C-i>",          "Jump FORWARD again (jumplist)",                     "2. Move",   "Like Alt+Right in VS Code. Re-does a <C-o> jump." },
+  { "<Space>i",          "Jump FORWARD again (jumplist)",                     "2. Move",   "Like Alt+Right in VS Code. Re-does a <C-o> jump." },
   { "g; / g,",        "Go to previous / next place you EDITED",           "2. Move",   "Jumps between your recent edits, even across files. Great after wandering." },
 
   -- ═══════════════════════════════════════════════════════════════
@@ -76,6 +76,7 @@ M.entries = {
   { "<leader>fr",     "Open a recently edited file",                      "4. Files",  "Shows files you edited recently, like VS Code's recent files list." },
   { "<leader>fb",     "Switch between open files (buffers)",              "4. Files",  "Like clicking tabs in VS Code. Shows all open files." },
   { "<leader>fw",     "Search all files for the word under cursor",       "4. Files",  "Put cursor on a word and instantly grep the whole project for it." },
+  { "<leader>E",      "Expand or collapse the project tree", "4. Files", "From any file, focus the explorer and expand or collapse folders from its root." },
   { "<leader>e",      "Toggle file explorer sidebar",                     "4. Files",  "Like Ctrl+Shift+E in VS Code. Opens/closes the file tree." },
   { "<Tab>",          "Switch to next open file (buffer)",                "4. Files",  "Like Ctrl+Tab in VS Code to cycle through open tabs." },
   { "<S-Tab>",        "Switch to previous open file (buffer)",            "4. Files",  "Like Ctrl+Shift+Tab in VS Code." },
@@ -225,6 +226,7 @@ M.entries = {
   { "Alt-h/j/k/l",   "[Tmux] Resize pane",                              "13. Tmux",  "" },
   { "C-a z",          "[Tmux] Zoom the current pane to fullscreen",      "13. Tmux",  "Focus one pane full-screen; press C-a z again to bring the others back." },
   { "C-a d",          "[Tmux] Detach (leave tmux running in background)","13. Tmux",  "Your session keeps running. Reattach later with 'tmux attach'." },
+  { "C-a s / C-a w",  "[Tmux] Choose a session / window", "13. Tmux", "Use one session per project and separate windows for editing and building." },
   { "C-a c",          "[Tmux] Open new window (like a VS Code tab)",    "13. Tmux",  "A tmux window is like a tab — each can have its own splits." },
   { "Alt-1..5",       "[Tmux] Switch to window 1-5",                     "13. Tmux",  " Like Alt+1 switches to tab 1 in VS Code." },
   { "C-a f",          "[Tmux] Switch project (sessionizer)",             "13. Tmux",  "Fuzzy-find a project folder and instantly switch to it. Each project = a session." },

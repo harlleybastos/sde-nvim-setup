@@ -12,6 +12,63 @@ that's already wired up here.
 
 ---
 
+## Start here
+
+Press `Esc` to navigate and `i` to type. Try the following motions in a file
+you know. Press `Space ?` to reopen the guide or `F1` to search for an action.
+
+| Where do you want to go? | Try this in Normal mode |
+|---|---|
+| Another word on the same line | `w` moves to the next word, `b` to the previous one, and `e` to the end of the word. |
+| A character you can see | `f(` jumps to the next opening parenthesis on the line. Press `;` to repeat. |
+| Farther down the file | `Ctrl-d` and `Ctrl-u` move half a page. Type `/render`, press Enter, then use `n` for the next match. |
+| Another C++ function | `]m` and `[m` jump between functions. On a call, `gd` opens its definition and `Ctrl-o` takes you back. |
+| A different file | `Space ff` searches filenames. `Space fg` searches their contents. |
+
+**Project tree.** `Space e` shows or hides the sidebar. Press `Space E`
+(uppercase E) from a file or the sidebar to toggle all folders from the
+project root. If any top-level folder is open, the key collapses the tree.
+Press it again to expand the tree, including siblings of the selected folder.
+Expansion skips directory symlinks, `.git`, `build` and `node_modules`.
+Press Enter on a folder to open just that folder.
+
+### Work on two projects in tmux
+
+Use a **session** for each project, a **window** for each task, and **panes**
+when you want two terminals visible in the same window. For a shortcut such
+as `Ctrl-a c`, press Ctrl-a, release it, then press c.
+
+1. From your first project, run `tmux new -s engine -n editor` and open
+   `nvim`. Press `Ctrl-a c` to create another window in the same directory.
+   Press `Ctrl-a ,` and name it `build`.
+2. Use `Alt-1` and `Alt-2` to switch between editor and build. For a shell
+   beside your code, return to the editor window and press `Ctrl-a |`.
+   Move between panes with `Ctrl-h` and `Ctrl-l`. Press `Ctrl-a z` to zoom
+   the current pane and press it again to restore the split.
+3. To start a second project from inside tmux, press `Ctrl-a :` and enter
+   `new-session -s shaders -c ~/Projects/shaders`, using a directory that
+   exists. Press `Ctrl-a s` to choose a session or `Ctrl-a w` to browse
+   windows across sessions. Use the arrow keys and Enter to select one.
+4. Press `Ctrl-a d` to detach. Your processes keep running while the tmux
+   server is alive. From the shell, `tmux ls` lists sessions and
+   `tmux attach -t engine` returns you to the first project.
+
+### Build and debug a graphics project
+
+Open Neovim in the directory containing `CMakeLists.txt`. Press `Space Cg` to
+configure, select **Debug** with `Space Ct`, then build with `F7`. clangd reads
+the compiler flags and graphics header paths from `compile_commands.json`.
+Pick the executable with `Space Cl`, set a breakpoint with `Space db` and
+start debugging with `Space Cd`. Press `F10` to step over the current line.
+
+Open a `.vert` or `.frag` file and check `:set filetype?` for `glsl` and
+`:LspInfo` for `glsl_analyzer`. In your build window, run
+`glslangValidator shader.vert` to check OpenGL shader syntax.
+For Vulkan, use `glslc shader.vert -o shader.spv`, then `spirv-val shader.spv`.
+Run `vulkaninfo --summary` to see which device your driver exposes to WSL.
+
+---
+
 ## The two in-editor helpers (your real "sticky note")
 
 You don't need an external cheatsheet — it's built in:
@@ -84,7 +141,7 @@ Run **`:Tutor`** end to end. Best initial investment there is. Just once.
 ### Phase 2 — motions + verb·target (weeks 2–3) · 80% of the payoff lives here
 Move: `w`/`b`/`e`, `f{char}`, `0`/`$`, `{`/`}`, `5j`.
 Edit: `ciw`, `ci"`, `dd`/`yy`/`p`, `gcc`, and the **`.`** (repeat last edit — addictive).
-Jump back where you came from: `<C-o>` / `<C-i>`.
+Jump back with `<C-o>` and forward with `<Space>i`.
 **Goal: stop using the arrow keys.**
 
 ### Phase 3 — navigate a project (weeks 3–4)
@@ -181,13 +238,13 @@ Done with 21 days? Repeat the ones that still feel heavy. Fluency comes from rep
 
 **Move:** `h j k l` · `w b e` word · `0 ^ $` line · `gg G` file · `{n}G` line n ·
 `f{c}`/`t{c}` on line · `%` matching bracket · `{ }` paragraph · `<C-d>/<C-u>` half page ·
-`s`+2 letters (Flash) · `<C-o>/<C-i>` jumplist.
+`s`+2 letters (Flash) · `<C-o>/<Space>i` jumplist.
 
 **Windows/splits:** `<C-h/j/k/l>` move between splits (and tmux panes) · `<Space>sv/sh` split ·
 `<C-arrows>` resize · `<C-w>o` only-this · `<C-w>c` close · `<C-w>=` equalize.
 
 **Files:** `<Space>ff` open · `<Space>fg` grep · `<Space>fr` recent · `<Space>e` tree ·
-`<Space>a` pin / `<Space>1-5` jump (Harpoon) · `<Tab>`/`<S-Tab>` tabs · `<Space>x` close.
+`<Space>a` pin / `<Space>1-5` jump (Harpoon) · `<Tab>`/`<S-Tab>` tabs · `<Space>bd` close.
 
 **Edit:** `i a o` insert · `x` del char · `dd yy p` line · `u`/`<C-r>` undo/redo · `.` repeat ·
 `ciw/diw` word · `ci"/ci(/ci{` inside · `daf/cif` function · `gcc` comment · `ysiw"` surround.

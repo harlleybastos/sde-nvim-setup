@@ -14,29 +14,28 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   {
-	  "dracula/vim",
-	  name = "dracula",
-	  lazy = false,
-	  priority = 1000,
-	  config = function()
-		  vim.cmd("colorscheme dracula")
-
-		  -- Override com as cores exatas do Dracula Pro
-		  vim.api.nvim_set_hl(0, "Normal",       { bg = "#22212C", fg = "#F8F8F2" })
-		  vim.api.nvim_set_hl(0, "NormalFloat",  { bg = "#22212C" })
-		  vim.api.nvim_set_hl(0, "Comment",      { fg = "#8B82C4", italic = true })
-		  vim.api.nvim_set_hl(0, "String",       { fg = "#66F859" })
-		  vim.api.nvim_set_hl(0, "Function",     { fg = "#7359F8" })
-		  vim.api.nvim_set_hl(0, "Keyword",      { fg = "#F859A8" })
-		  vim.api.nvim_set_hl(0, "Constant",     { fg = "#F8F859" })
-		  vim.api.nvim_set_hl(0, "Type",         { fg = "#5CF5DB" })
-		  vim.api.nvim_set_hl(0, "Number",       { fg = "#F87359" })
-		  vim.api.nvim_set_hl(0, "Identifier",   { fg = "#F8F8F2" })
-		  vim.api.nvim_set_hl(0, "Visual",       { bg = "#7359F8" })
-		  vim.api.nvim_set_hl(0, "CursorLine",   { bg = "#2D2B3D" })
-		  vim.api.nvim_set_hl(0, "LineNr",       { fg = "#8B82C4" })
-		  vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#F8F8F2", bold = true })
-	  end,
+    "dracula/vim",
+    name = "dracula",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        pattern = "dracula",
+        callback = function()
+          local hl = vim.api.nvim_set_hl
+          hl(0, "Normal", { fg = "#F8F8F2", bg = "#000000" })
+          hl(0, "NormalNC", { link = "Normal" })
+          hl(0, "NormalFloat", { link = "Normal" })
+          hl(0, "FloatBorder", { fg = "#BD93F9", bg = "#000000" })
+          hl(0, "CursorLine", { bg = "#181820" })
+          hl(0, "DraculaComment", { fg = "#96A4CC" })
+          hl(0, "LineNr", { fg = "#96A4CC" })
+          hl(0, "WinSeparator", { fg = "#78809A" })
+          vim.g.terminal_color_8 = "#96A4CC"
+        end,
+      })
+      vim.cmd.colorscheme("dracula")
+    end,
   },
 
   -- ── Neovim + Tmux seamless navigation ──────────────────
@@ -159,19 +158,51 @@ require("lazy").setup({
     "nvim-tree/nvim-tree.lua",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
+      local api = require("nvim-tree.api")
+      local skip = { [".git"] = true, node_modules = true, build = true }
+      local function expand(node)
+        api.tree.expand_all(node, {
+          expand_until = function(_, child)
+            return child.type ~= "link" and not skip[child.name]
+          end,
+        })
+      end
+
       require("nvim-tree").setup({
+        on_attach = function(buf)
+          api.map.on_attach.default(buf)
+          vim.keymap.set("n", "E", function() expand() end,
+            { buffer = buf, desc = "Expand folders below the cursor" })
+        end,
         view = { width = 25 },       -- default width of the tree (change this number)
         renderer = {
           -- Show just the folder name (e.g. "gaming") instead of the full
           -- "~/Projects/Study/gaming/.." path. Use false to hide it entirely.
           root_folder_label = ":t",
         },
+        actions = { expand_all = { max_folder_discovery = math.huge } },
         filters = { dotfiles = false },
         git = { enable = true },
         filesystem_watchers = {
           enable = false,
         },
       })
+
+      vim.keymap.set("n", "<leader>E", function()
+        api.tree.open()
+        local root = api.tree.get_node_under_cursor()
+        if not root then return end
+        while root.parent do
+          root = root.parent
+        end
+        for _, child in ipairs(root.nodes or {}) do
+          if child.open then
+            api.tree.collapse_all()
+            return
+          end
+        end
+        expand(root)
+      end, { desc = "Expand or collapse the project tree" })
     end,
   },
 
@@ -233,7 +264,6 @@ require("lazy").setup({
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-      -- Use "dracula" lualine theme (works with both free & PRO)
       require("lualine").setup({
         options = {
           theme = "dracula",
@@ -599,12 +629,12 @@ require("lazy").setup({
       cmake_command                    = "cmake",
       cmake_build_directory            = "build",
       cmake_generate_options           = { "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" },
-      cmake_soft_link_compile_commands = true,   -- symlink compile_commands.json to project root
-      dap_configuration = {
+      cmake_compile_commands_options = { action = "soft_link" },
+      cmake_dap_configuration = {
         type          = "codelldb",
         request       = "launch",
         stopOnEntry   = false,
-        runInTerminal = false,
+        console       = "internalConsole",
       },
     },
   },

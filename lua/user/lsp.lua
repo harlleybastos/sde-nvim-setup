@@ -124,7 +124,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- ── Servidores simples (nova API) ────────────────────────
+-- ── Servers with shared defaults ────────────────────────
 local simple_servers = {
   "html", "cssls", "tailwindcss", "angularls",
   "emmet_ls", "eslint", "biome", "prismals",

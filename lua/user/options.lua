@@ -44,7 +44,7 @@ opt.clipboard = "unnamedplus"
 
 -- ── Performance ──────────────────────────────────────────
 opt.updatetime = 250                -- Faster CursorHold events (default is 4000ms)
-opt.timeoutlen = 300                -- Time to complete a keymap sequence
+opt.timeoutlen = 800                -- Leave time to read which-key and finish a sequence
 
 -- ── Misc ─────────────────────────────────────────────────
 opt.mouse       = "a"              -- Enable mouse (useful for pane resizing)

@@ -1,8 +1,8 @@
 # Neovim + Tmux — Professional Navigation Setup
 
-A professional Neovim + Tmux configuration for fast, keyboard-driven development. Inspired by ThePrimeagen and tj-devries. Optimized for web development (TypeScript/JavaScript) on **Rocky Linux 10 WSL2** and **Arch Linux**.
+A professional Neovim + Tmux configuration for fast, keyboard-driven development. Inspired by ThePrimeagen and tj-devries. Includes TypeScript/JavaScript and C++ graphics development on Rocky Linux (WSL2) and Arch Linux.
 
-Uses the **Dracula PRO** color scheme (with free Dracula as automatic fallback).
+Neovim and tmux use Dracula accents on a solid black background. [Start here for Vim navigation, tmux sessions and C++](LEARNING.md#start-here).
 
 ---
 
@@ -82,17 +82,11 @@ nvim
 tmux source-file ~/.tmux.conf
 ```
 
-### Install Dracula PRO theme (optional)
+### Dracula on black
 
-1. Purchase [Dracula PRO](https://draculatheme.com/pro)
-2. Download the Vim theme from the Dracula PRO dashboard
-3. Place the theme files so the colorscheme file exists at:
-   ```
-   ~/.config/nvim/theme/dracula_pro/colors/dracula_pro.vim
-   ```
-4. Restart Neovim — it will automatically use Dracula PRO
-
-> **Note:** If Dracula PRO is not installed, the free [Dracula](https://github.com/dracula/vim) theme is used as an automatic fallback. Everything works either way.
+Neovim loads the free Dracula theme with a black editor and floating windows,
+brighter comments and a subtle cursor line. The tmux config uses black panes
+and a purple active border. Restart Neovim and reload tmux after deploying.
 
 ### First launch
 
@@ -204,7 +198,9 @@ cursor for drilling. See [LEARNING.md](LEARNING.md#learn-while-you-work-automati
 | `C-a -` | Horizontal split |
 | `C-h/j/k/l` | Navigate panes (works with Neovim!) |
 | `Alt-h/j/k/l` | Resize pane |
-| `C-a c` | New window |
+| `C-a c` / `C-a ,` | Create / rename a window |
+| `C-a s` / `C-a w` | Choose a session / window |
+| `C-a d` | Detach. Reopen with `tmux attach -t NAME` |
 | `Alt-1..5` | Switch to window 1-5 |
 | `C-a f` | **Sessionizer** — switch project via fzf |
 | `C-a [` | Copy mode (vi keys) |
@@ -224,6 +220,7 @@ cursor for drilling. See [LEARNING.md](LEARNING.md#learn-while-you-work-automati
 | `<Space>fr` | Telescope | Recently opened files |
 | `<Space>fw` | Telescope | Grep word under cursor |
 | `<Space>e` | NvimTree | Toggle file explorer |
+| `<Space>E` | NvimTree | Expand or collapse folders across the project |
 
 ### Harpoon — instant file switching
 
@@ -358,7 +355,7 @@ sudo dnf install -y gcc-c++ clang clang-tools-extra cmake ninja-build make gdb
 sudo dnf install -y mesa-libGL-devel mesa-libGLU-devel glfw-devel glew-devel glm-devel
 
 # Vulkan: headers, loader, validation layers + shader compilers (glslc / glslangValidator)
-sudo dnf install -y vulkan-loader-devel vulkan-validation-layers vulkan-tools glslang glslc
+sudo dnf install -y vulkan-loader-devel vulkan-validation-layers vulkan-tools glslang glslc spirv-tools
 ```
 </details>
 
@@ -368,7 +365,7 @@ sudo dnf install -y vulkan-loader-devel vulkan-validation-layers vulkan-tools gl
 ```bash
 sudo pacman -S --noconfirm base-devel clang cmake ninja gdb
 sudo pacman -S --noconfirm mesa glu glfw glew glm            # OpenGL
-sudo pacman -S --noconfirm vulkan-headers vulkan-icd-loader vulkan-validation-layers vulkan-tools shaderc glslang   # Vulkan
+sudo pacman -S --noconfirm vulkan-headers vulkan-icd-loader vulkan-validation-layers vulkan-tools shaderc glslang spirv-tools   # Vulkan
 ```
 </details>
 
@@ -440,7 +437,7 @@ builds, generate it with [bear](https://github.com/rizsotto/Bear): `bear -- make
 | Plugin | Purpose |
 |--------|---------|
 | **lazy.nvim** | Plugin manager |
-| **Dracula PRO** / **dracula** | Color scheme (PRO with free fallback) |
+| **dracula/vim** | Dracula syntax colors on black |
 | **vim-tmux-navigator** | Seamless Neovim ↔ Tmux navigation |
 | **harpoon** | Instant file switching (mark & jump) |
 | **flash.nvim** | Jump to any text on screen |
